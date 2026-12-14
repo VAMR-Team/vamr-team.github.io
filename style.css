@@ -12,6 +12,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
 body {
   font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -30,9 +31,8 @@ h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.0
   width: 32px; height: 32px; border-radius: 50%; background: var(--control);
   display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums;
 }
-.steps div { display: grid; gap: 6px; align-content: start; padding-top: 4px; }
-.steps span { color: var(--text-2); }
-.small { font-size: 0.875rem; color: var(--text-3) !important; }
+.steps li > div { display: grid; gap: 6px; align-content: start; padding-top: 4px; }
+.steps li > div > span { color: var(--text-2); }
 .button {
   display: inline-block; justify-self: start; margin-top: 4px; padding: 11px 20px;
   border-radius: 999px; font-weight: 600; text-decoration: none;
@@ -42,3 +42,21 @@ h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.0
 a { color: var(--blue); }
 .open { color: var(--text-2); margin: 24px 0 0; text-align: center; }
 .home p { color: var(--text-2); }
+
+/* Download badges, shaped like the stores' (no store: the app is downloaded from its releases). */
+.badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px 10px 16px;
+  border-radius: 14px; background: var(--action); color: var(--on-action); text-decoration: none;
+}
+.badge svg {
+  width: 26px; height: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.badge span { display: grid; font-size: 1.25rem; font-weight: 600; line-height: 1.15; }
+.badge small { font-size: 0.75rem; font-weight: 500; opacity: 0.75; }
+a.badge:active { opacity: 0.8; }
+.badge.off { background: none; color: var(--text-3); box-shadow: inset 0 0 0 1.5px var(--control); }
+.ios { display: grid; gap: 14px; justify-items: start; }
+.aside { color: var(--text-2); margin: 0; }
+.open.off { display: none; }

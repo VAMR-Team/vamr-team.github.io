@@ -12,30 +12,46 @@
 <body>
 <main>
   <img class="mark" src="icon.svg" alt="" width="72" height="72">
-  <h1 id="title">Get SLAM Dunk to pair</h1>
-  <p class="lead" id="lead">This code pairs an Android phone with a laptop running the SLAM Dunk hub. You need the app for that.</p>
+  <h1 id="title">You scanned a code to pair your phone with a SLAM&nbsp;Dunk Hub</h1>
+  <p class="lead">Once paired, the hub fetches your recordings straight from your phone. For that, you need the SLAM&nbsp;Dunk app.</p>
 
-  <ol class="steps">
+  <div class="ios" id="ios" hidden>
+    <div class="badge off" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+      <span><small>Not yet supported on</small>iPhone</span>
+    </div>
+    <p class="aside">For now, pair the hub with an Android phone.</p>
+  </div>
+
+  <ol class="steps" id="steps">
     <li>
       <span class="n">1</span>
       <div>
         <strong>Download the app</strong>
-        <a class="button primary" href="https://github.com/VAMR-Team/slam_smartphone/releases/latest/download/slam-dunk.apk">Download SLAM Dunk</a>
-        <span class="small">For Android 10 and later.</span>
+        <div class="badges">
+          <a class="badge" href="https://github.com/VAMR-Team/slam_smartphone/releases/latest/download/slam-dunk.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5"/></svg>
+            <span><small>Download for</small>Android</span>
+          </a>
+          <div class="badge off" id="get-ios" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <span><small>Not yet supported on</small>iPhone</span>
+          </div>
+        </div>
       </div>
     </li>
     <li>
       <span class="n">2</span>
       <div>
         <strong>Install it</strong>
-        <span>Open the downloaded file. If Android asks, allow your browser to install apps.</span>
+        <span>Open the download and tap Install.</span>
       </div>
     </li>
     <li>
       <span class="n">3</span>
       <div>
         <strong>Scan the code again</strong>
-        <span id="again">Point your camera at the code on the laptop once more. It opens SLAM Dunk, which offers to pair.</span>
+        <span id="again">Point your camera at the code on the laptop again. This time, SLAM Dunk opens and asks if you want to pair.</span>
       </div>
     </li>
   </ol>
@@ -45,21 +61,31 @@
   </p>
 </main>
 <script>
+  // Only what fits this phone: an iPhone gets no steps, just its badge; an Android phone only
+  // its badge; anything else (a laptop) both. iPads ask for desktop pages and say "Macintosh".
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  document.getElementById("get-ios").hidden = android;
+  document.getElementById("ios").hidden = !ios;
+  document.getElementById("steps").hidden = ios;
+
   // The pairing fields are after the "#": the browser never sends them, and nothing here does.
   const fields = new URLSearchParams(location.hash.slice(1));
   const name = fields.get("name");
   if (fields.get("hub") && fields.get("key")) {
     if (name) {
-      document.getElementById("title").textContent = "Get SLAM Dunk to pair with " + name;
+      document.getElementById("title").textContent =
+        "You scanned a code to pair your phone with the SLAM\u00a0Dunk Hub on " + name;
       document.getElementById("again").textContent =
-        "Point your camera at the code on " + name + " once more. It opens SLAM Dunk, which offers to pair.";
+        "Point your camera at the code on " + name + " again. This time, SLAM Dunk opens and asks if you want to pair.";
     }
     // Where the link didn't reach the installed app: hand the same fields to it directly.
     const link = document.getElementById("open-link");
     link.href = "intent://pair?" + location.hash.slice(1) +
       "#Intent;scheme=vamr;package=ch.vamr.slamdunk;S.browser_fallback_url=" +
       encodeURIComponent(location.origin + location.pathname) + ";end";
-    document.getElementById("open").hidden = false;
+    document.getElementById("open").hidden = ios;
   }
 </script>
 </body>

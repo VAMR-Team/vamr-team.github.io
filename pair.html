@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Pair with SLAM Dunk</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <img class="mark" src="icon.svg" alt="" width="72" height="72">
+  <h1 id="title">Get SLAM Dunk to pair</h1>
+  <p class="lead" id="lead">This code pairs an Android phone with a laptop running the SLAM Dunk hub. You need the app for that.</p>
+
+  <ol class="steps">
+    <li>
+      <span class="n">1</span>
+      <div>
+        <strong>Download the app</strong>
+        <a class="button primary" href="https://github.com/VAMR-Team/slam_smartphone/releases/latest/download/slam-dunk.apk">Download SLAM Dunk</a>
+        <span class="small">For Android 10 and later.</span>
+      </div>
+    </li>
+    <li>
+      <span class="n">2</span>
+      <div>
+        <strong>Install it</strong>
+        <span>Open the downloaded file. If Android asks, allow your browser to install apps.</span>
+      </div>
+    </li>
+    <li>
+      <span class="n">3</span>
+      <div>
+        <strong>Scan the code again</strong>
+        <span id="again">Point your camera at the code on the laptop once more. It opens SLAM Dunk, which offers to pair.</span>
+      </div>
+    </li>
+  </ol>
+
+  <p class="open" id="open" hidden>
+    Already have SLAM Dunk? <a id="open-link" href="#">Open it to pair</a>
+  </p>
+</main>
+<script>
+  // The pairing fields are after the "#": the browser never sends them, and nothing here does.
+  const fields = new URLSearchParams(location.hash.slice(1));
+  const name = fields.get("name");
+  if (fields.get("hub") && fields.get("key")) {
+    if (name) {
+      document.getElementById("title").textContent = "Get SLAM Dunk to pair with " + name;
+      document.getElementById("again").textContent =
+        "Point your camera at the code on " + name + " once more. It opens SLAM Dunk, which offers to pair.";
+    }
+    // Where the link didn't reach the installed app: hand the same fields to it directly.
+    const link = document.getElementById("open-link");
+    link.href = "intent://pair?" + location.hash.slice(1) +
+      "#Intent;scheme=vamr;package=ch.vamr.slamdunk;S.browser_fallback_url=" +
+      encodeURIComponent(location.origin + location.pathname) + ";end";
+    document.getElementById("open").hidden = false;
+  }
+</script>
+</body>
+</html>

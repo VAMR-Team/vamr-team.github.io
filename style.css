@@ -1,0 +1,44 @@
+/* The colours and type of the SLAM Dunk app and hub: dark surfaces, white controls. */
+:root {
+  --bg: #0b0b0d;
+  --card: #1c1c1e;
+  --control: rgba(255, 255, 255, 0.14);
+  --text: #fff;
+  --text-2: rgba(255, 255, 255, 0.72);
+  --text-3: rgba(255, 255, 255, 0.62);
+  --blue: #0a84ff;
+  --action: #fff;
+  --on-action: #000;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 32rem; margin: 0 auto; padding: 40px 16px 48px; }
+.mark { display: block; margin: 0 0 20px; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.01em; }
+.lead { color: var(--text-2); margin: 0 0 28px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.steps li {
+  display: grid; grid-template-columns: 32px 1fr; gap: 14px;
+  background: var(--card); border-radius: 14px; padding: 16px;
+}
+.steps .n {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--control);
+  display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.steps div { display: grid; gap: 6px; align-content: start; padding-top: 4px; }
+.steps span { color: var(--text-2); }
+.small { font-size: 0.875rem; color: var(--text-3) !important; }
+.button {
+  display: inline-block; justify-self: start; margin-top: 4px; padding: 11px 20px;
+  border-radius: 999px; font-weight: 600; text-decoration: none;
+}
+.primary { background: var(--action); color: var(--on-action); }
+.primary:active { opacity: 0.8; }
+a { color: var(--blue); }
+.open { color: var(--text-2); margin: 24px 0 0; text-align: center; }
+.home p { color: var(--text-2); }

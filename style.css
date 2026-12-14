@@ -207,7 +207,7 @@ a.badge:active { opacity: 0.8; }
 /* Getting started: one row per step, the words on the left and what to do on the right. */
 .start { padding-block: clamp(56px, 8vw, 96px); }
 /* Dividers as wide as the content, like the features' (which sit inside a padded section). */
-.start, .site footer {
+.start, .about, .site footer {
   background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--gutter)) 1px;
 }
 .start ol { list-style: none; counter-reset: step; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
@@ -238,9 +238,26 @@ a.badge:active { opacity: 0.8; }
   .start li > *, .start li.solo .step { grid-column: auto; }
 }
 
-.site footer {
-  display: flex; gap: 14px; align-items: flex-start; padding-block: 32px 48px; font-size: 0.9rem;
+/* About: the story on the left, the credits on the right. */
+.about {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(32px, 6vw, 88px);
+  align-items: center; padding-block: clamp(56px, 8vw, 96px);
 }
-.site footer p { margin: 4px 0 0; color: var(--text-3); }
-.site footer a { margin-left: 4px; }
+.story { max-width: 40rem; }
+.story p { font-size: 1.1rem; margin: 0 0 14px; }
+.story i { color: var(--text); font-style: normal; }
+.credits { margin: 0; display: grid; gap: 28px; }
+.credits dt {
+  margin-bottom: 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-3);
+}
+.credits dd { margin: 0; font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600; line-height: 1.45; }
+@media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } }
+
+.site footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 28px 40px; font-size: 0.95rem;
+}
+.site footer a:not(.brand) { color: var(--text-2); }
+.site footer a:not(.brand):hover { color: var(--text); }
 @media (max-width: 480px) { .recorder pre { font-size: 0.7rem; padding: 10px 12px; right: 5%; } .recorder img { left: 6%; } }

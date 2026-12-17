@@ -1,4 +1,4 @@
-# vamr-team.github.io
+# slam-dunk-app.github.io
 
 The SLAM Dunk website, served by GitHub Pages.
 
@@ -8,9 +8,9 @@ The SLAM Dunk website, served by GitHub Pages.
   are drawn: calibration isn't in the app yet, and the backend section has
   placeholder text until there are more backends than OpenVINS.
 - `pair.html` (`/pair`): where the hub's pairing code leads when the app isn't
-  installed. The code is a link, `https://vamr-team.github.io/pair#v=1&hub=…`;
+  installed. The code is a link, `https://slam-dunk-app.github.io/pair#v=1&hub=…`;
   see `docs/phone-transfer.md` in
-  [slam_smartphone](https://github.com/VAMR-Team/slam_smartphone).
+  [slam-dunk](https://github.com/slam-dunk-app/slam-dunk).
 - `.well-known/assetlinks.json`: lets that link open the app (Android App
   Links). It lists the package `ch.vamr.slamdunk` and the SHA-256 of the
   certificates it's signed with: the release key, and a debug key for

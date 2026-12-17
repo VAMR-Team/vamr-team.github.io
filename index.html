@@ -143,9 +143,15 @@
           start the hub. Once it's ready, it opens in your browser.</p>
         <p>The first start downloads the SLAM backend, which may take a couple of minutes.</p>
       </div>
-      <pre><code>git clone https://github.com/slam-dunk-app/slam-dunk
+      <div class="code">
+        <pre><code>git clone https://github.com/slam-dunk-app/slam-dunk
 cd slam-dunk
 ./scripts/hub.sh</code></pre>
+        <button class="copy" type="button" aria-label="Copy commands" title="Copy">
+          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          <svg class="icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+        </button>
+      </div>
     </li>
     <li class="solo">
       <div class="step">
@@ -217,6 +223,16 @@ cd slam-dunk
     demo.removeAttribute("autoplay");
     demo.pause();
     demo.controls = true;
+  }
+
+  // Copy buttons on code blocks: a tick for a moment once it's on the clipboard.
+  for (const button of document.querySelectorAll(".code .copy")) {
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(button.parentElement.querySelector("pre").innerText.trim());
+      button.classList.add("done");
+      clearTimeout(button.timer);
+      button.timer = setTimeout(() => button.classList.remove("done"), 1500);
+    });
   }
 </script>
 </body>

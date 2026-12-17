@@ -224,10 +224,20 @@ a.badge:active { opacity: 0.8; }
 .start h3 { font-size: 1.3rem; margin: 6px 0 10px; }
 .start .step p:last-child { margin: 0; }
 .start .badges { margin: 0; align-self: center; }
+/* The button gets a column of its own, so long lines scroll beneath nothing. */
+.start .code { position: relative; align-self: center; min-width: 0; padding-right: 44px; border-radius: 14px; background: var(--bg); }
 .start pre {
-  margin: 0; align-self: center; padding: 18px 20px; border-radius: 14px; background: var(--bg); overflow-x: auto;
+  margin: 0; padding: 18px 0 18px 20px; overflow-x: auto;
   font: 0.9rem/1.7 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+.copy {
+  position: absolute; top: 10px; right: 8px; display: grid; place-items: center; width: 34px; height: 34px;
+  padding: 0; border: 0; border-radius: 9px; background: none; color: var(--text-3); cursor: pointer;
+}
+.copy:hover, .copy:focus-visible { background: var(--control); color: var(--text); }
+.copy svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy .icon-done, .copy.done .icon-copy { display: none; }
+.copy.done .icon-done { display: block; color: #30d158; }
 .start code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 .start .step b { color: var(--text); font-weight: 600; }
 .start .step a { color: var(--text); text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px; }
